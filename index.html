@@ -1,33 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wedding of Manish &amp; Shruti</title>
+  <title>शुभ विवाह | मनिष आणि श्रुती</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Great Vibes (calligraphy) & Cormorant Garamond (editorial serif) -->
+  <!-- Google Fonts: Rozha One (Regal Devanagari display), Tiro Devanagari Marathi & Noto Serif Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap"
     rel="stylesheet"
   />
 
   <style>
-    /* Theme Palette & Typography */
+    /* Theme Palette & Devanagari Typography */
     :root {
-      --cream: #f9f7f2;
-      --cream-card: rgba(252, 250, 245, 0.86);
-      --sage: #4a5d47;
-      --sage-btn: #536148;
-      --sage-btn-hover: #424f38;
-      --gold: #a68f5c;
-      --gold-soft: rgba(166, 143, 92, 0.42);
-      --gold-border: rgba(166, 143, 92, 0.35);
-      --ink: #383630;
+      --cream: #faf8f3;
+      --cream-card: rgba(252, 250, 245, 0.88);
+      --sage: #4f6248;
+      --sage-deep: #3e4f38;
+      --sage-btn: #4f6248;
+      --sage-btn-hover: #3e4f38;
+      --gold: #b89758;
+      --gold-soft: rgba(184, 151, 88, 0.42);
+      --gold-border: rgba(184, 151, 88, 0.36);
+      --ink: #38352e;
     }
 
     html {
@@ -39,17 +40,21 @@
       padding: 0;
       background-color: var(--cream);
       color: var(--ink);
-      font-family: "Cormorant Garamond", Georgia, serif;
+      font-family: "Noto Serif Devanagari", "Tiro Devanagari Marathi", Georgia, serif;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    .font-script {
-      font-family: "Great Vibes", cursive;
+    .font-display {
+      font-family: "Rozha One", "Tiro Devanagari Marathi", serif;
     }
 
-    .font-serif-editorial {
-      font-family: "Cormorant Garamond", Georgia, serif;
+    .font-tiro {
+      font-family: "Tiro Devanagari Marathi", "Noto Serif Devanagari", serif;
+    }
+
+    .font-body {
+      font-family: "Noto Serif Devanagari", Georgia, serif;
     }
 
     /* Gold Dust Canvas */
@@ -107,68 +112,67 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      opacity: 0.16;
-      filter: saturate(0.65) contrast(0.92);
+      opacity: 0.14;
+      filter: saturate(0.6) contrast(0.94);
       pointer-events: none;
     }
 
-    /* Gentle radial vignette so text always stays crisp */
+    /* Gentle radial vignette so Devanagari text stays crisp */
     .bg-vignette {
       position: fixed;
       inset: 0;
       z-index: 1;
       background: radial-gradient(
         circle at center,
-        rgba(249, 247, 242, 0.72) 0%,
-        rgba(249, 247, 242, 0.9) 70%,
-        rgba(249, 247, 242, 0.97) 100%
+        rgba(250, 248, 243, 0.74) 0%,
+        rgba(250, 248, 243, 0.92) 70%,
+        rgba(250, 248, 243, 0.98) 100%
       );
       pointer-events: none;
     }
 
-    /* Decorative subtle floral corner SVG color */
+    /* Ornamental golden divider line */
     .ornament-line {
       height: 1px;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(166, 143, 92, 0.55) 50%,
+        rgba(184, 151, 88, 0.62) 50%,
         transparent 100%
       );
     }
 
     /* Custom pill input styling */
     .guest-input {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.84);
       border: 1px solid var(--gold-soft);
-      color: var(--sage);
+      color: var(--sage-deep);
       transition: all 0.3s ease;
     }
 
     .guest-input:focus {
       outline: none;
       border-color: var(--gold);
-      box-shadow: 0 0 0 4px rgba(166, 143, 92, 0.12);
+      box-shadow: 0 0 0 4px rgba(184, 151, 88, 0.14);
       background: #ffffff;
     }
 
     .guest-input::placeholder {
-      color: rgba(74, 93, 71, 0.45);
-      font-style: italic;
+      color: rgba(79, 98, 72, 0.52);
     }
 
     /* Primary sage button */
     .btn-sage {
       background-color: var(--sage-btn);
-      color: #f9f7f2;
-      box-shadow: 0 8px 20px rgba(74, 93, 71, 0.22);
+      color: #faf8f3;
+      box-shadow: 0 8px 22px rgba(62, 79, 56, 0.22);
       transition: all 0.3s ease;
     }
 
     .btn-sage:hover {
       background-color: var(--sage-btn-hover);
       transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(74, 93, 71, 0.28);
+      box-shadow: 0 10px 26px rgba(62, 79, 56, 0.3);
     }
 
     .btn-sage:active {
@@ -177,9 +181,9 @@
 
     /* Secondary outline gold button */
     .btn-gold-outline {
-      background-color: rgba(255, 255, 255, 0.65);
+      background-color: rgba(255, 255, 255, 0.72);
       border: 1px solid var(--gold-soft);
-      color: var(--sage);
+      color: var(--sage-deep);
       transition: all 0.3s ease;
     }
 
@@ -187,7 +191,7 @@
       background-color: #ffffff;
       border-color: var(--gold);
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(166, 143, 92, 0.14);
+      box-shadow: 0 6px 18px rgba(184, 151, 88, 0.16);
     }
 
     /* Details card */
@@ -196,14 +200,14 @@
       border: 1px solid var(--gold-border);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 18px 45px rgba(74, 93, 71, 0.07);
+      box-shadow: 0 18px 46px rgba(79, 98, 72, 0.08);
     }
 
     /* Floating sound button */
     .sound-fab {
       background-color: var(--sage-btn);
-      color: #f9f7f2;
-      box-shadow: 0 8px 24px rgba(56, 54, 48, 0.22);
+      color: #faf8f3;
+      box-shadow: 0 8px 24px rgba(56, 53, 46, 0.24);
       transition: transform 0.25s ease, background-color 0.25s ease;
     }
 
@@ -218,9 +222,9 @@
 
     /* Subtle pulse ring while audio is playing */
     @keyframes softPulse {
-      0% { box-shadow: 0 0 0 0 rgba(83, 97, 72, 0.45); }
-      70% { box-shadow: 0 0 0 12px rgba(83, 97, 72, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(83, 97, 72, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(79, 98, 72, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(79, 98, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 98, 72, 0); }
     }
 
     .sound-playing {
@@ -228,14 +232,17 @@
     }
   </style>
 </head>
-<body class="relative antialiased selection:bg-[#4a5d47] selection:text-[#f9f7f2]">
+<body class="relative antialiased selection:bg-[#4f6248] selection:text-[#faf8f3]">
 
   <!-- Floating Gold Dust Particle Canvas -->
   <canvas id="gold-dust-canvas"></canvas>
 
-  <!-- Soft Faded Background Photo Overlay (shown clearly on main view) -->
+  <!-- Soft Faded Background Photo Overlay (revealed on main view) -->
   <div id="bg-photo-layer" class="bg-photo-layer hidden"></div>
   <div id="bg-vignette" class="bg-vignette hidden"></div>
+
+  <!-- Optional HTML5 Audio Element for custom MP3/M4A track -->
+  <audio id="bg-audio" loop preload="auto"></audio>
 
   <!-- ========================================================= -->
   <!-- 1. WELCOME / ENTRY GATE SCREEN                             -->
@@ -243,30 +250,33 @@
   <section
     id="entry-screen"
     class="screen screen-visible fixed inset-0 z-20 flex flex-col items-center justify-center px-6 py-10 text-center"
-    style="background-color: #f9f7f2;"
+    style="background-color: #faf8f3;"
   >
     <div class="w-full max-w-lg mx-auto flex flex-col items-center">
-      <!-- Small uppercase tracking label -->
+      <!-- Top small regal label -->
       <p
         id="gate-label"
-        class="text-xs sm:text-sm uppercase tracking-[0.28em] font-medium mb-4"
+        class="font-tiro text-sm sm:text-base tracking-[0.22em] font-medium mb-3"
         style="color: var(--gold);"
       ></p>
 
-      <!-- Main script heading -->
+      <!-- Subtle decorative line -->
+      <div class="ornament-line w-28 mb-5"></div>
+
+      <!-- Main couple heading -->
       <h1
         id="gate-names"
-        class="font-script text-5xl sm:text-7xl leading-tight mb-10 sm:mb-12 px-2"
+        class="font-display text-5xl sm:text-7xl leading-tight mb-9 sm:mb-11 px-2"
         style="color: var(--sage);"
       ></h1>
 
       <!-- Prompt -->
       <label
         for="guest-name-input"
-        class="text-lg sm:text-xl italic mb-4 block"
-        style="color: var(--sage);"
+        class="font-tiro text-lg sm:text-xl mb-4 block"
+        style="color: var(--sage-deep);"
       >
-        Please enter your name
+        आपले नाव नमूद करा
       </label>
 
       <!-- Pill-shaped input -->
@@ -276,7 +286,7 @@
           type="text"
           maxlength="60"
           autocomplete="off"
-          placeholder="Your name..."
+          placeholder="कृपया आपले नाव लिहा..."
           class="guest-input w-full max-w-xs sm:max-w-sm rounded-full px-6 py-3.5 text-center text-lg sm:text-xl"
         />
 
@@ -286,7 +296,7 @@
           type="submit"
           class="btn-sage rounded-full px-10 py-3 text-base sm:text-lg tracking-wide font-medium cursor-pointer"
         >
-          Continue
+          निमंत्रण पहा
         </button>
       </form>
     </div>
@@ -301,25 +311,32 @@
   >
     <div class="w-full max-w-2xl mx-auto text-center flex flex-col items-center">
 
-      <!-- Top Script Header -->
-      <p
-        id="invite-top-script"
-        class="reveal-item delay-1 font-script text-2xl sm:text-4xl leading-snug mb-8 sm:mb-10 px-2"
-        style="color: var(--gold);"
-      ></p>
+      <!-- Auspicious Heading (श्री गणेशाय नमः) -->
+      <div class="reveal-item delay-1 flex flex-col items-center mb-6 sm:mb-8">
+        <!-- Minimal lotus/kalash diamond ornament -->
+        <svg class="w-7 h-7 mb-2" viewBox="0 0 24 24" fill="none" stroke="#b89758" stroke-width="1.3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2 3.5 4.5 5 8 6-3.5 1-6 2.5-8 6-2-3.5-4.5-5-8-6 3.5-1 6-2.5 8-6z" />
+          <circle cx="12" cy="19" r="1.2" fill="#b89758" />
+        </svg>
+        <p
+          id="invite-top-header"
+          class="font-display text-2xl sm:text-3xl tracking-wide"
+          style="color: var(--gold);"
+        ></p>
+      </div>
 
       <!-- Personalized Greeting -->
       <p
         id="invite-greeting"
-        class="reveal-item delay-2 text-lg sm:text-xl italic font-medium mb-6"
-        style="color: var(--ink);"
+        class="reveal-item delay-2 font-tiro text-xl sm:text-2xl font-medium mb-6"
+        style="color: var(--sage-deep);"
       ></p>
 
-      <!-- Body Paragraph -->
+      <!-- Traditional Invitation Body Paragraph -->
       <p
         id="invite-body"
-        class="reveal-item delay-3 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10 sm:mb-12"
-        style="color: #4a463d;"
+        class="reveal-item delay-3 text-base sm:text-lg leading-loose max-w-xl mx-auto mb-10 sm:mb-12"
+        style="color: #464238;"
       ></p>
 
       <!-- Couple Showcase Section -->
@@ -327,31 +344,41 @@
         <!-- Groom -->
         <h2
           id="groom-name"
-          class="font-script text-6xl sm:text-7xl leading-none mb-2"
+          class="font-display text-5xl sm:text-6xl leading-tight mb-2"
           style="color: var(--sage);"
         ></h2>
         <p
           id="groom-parents"
-          class="text-xs sm:text-sm uppercase tracking-[0.16em] max-w-md leading-relaxed"
+          class="text-sm sm:text-base max-w-lg leading-relaxed"
+          style="color: #4f4a3f;"
+        ></p>
+        <p
+          id="groom-grandparents"
+          class="text-xs sm:text-sm max-w-md leading-relaxed mt-1"
           style="color: var(--gold);"
         ></p>
 
-        <!-- Divider "and" -->
-        <div class="flex items-center justify-center gap-4 w-48 my-5">
+        <!-- Ornate Divider -->
+        <div class="flex items-center justify-center gap-4 w-56 my-6">
           <div class="ornament-line flex-1"></div>
-          <span class="italic text-xl sm:text-2xl" style="color: var(--gold);">and</span>
+          <span class="font-tiro text-xl sm:text-2xl" style="color: var(--gold);">आणि</span>
           <div class="ornament-line flex-1"></div>
         </div>
 
         <!-- Bride -->
         <h2
           id="bride-name"
-          class="font-script text-6xl sm:text-7xl leading-none mb-2"
+          class="font-display text-5xl sm:text-6xl leading-tight mb-2"
           style="color: var(--sage);"
         ></h2>
         <p
           id="bride-parents"
-          class="text-xs sm:text-sm uppercase tracking-[0.16em] max-w-md leading-relaxed"
+          class="text-sm sm:text-base max-w-lg leading-relaxed"
+          style="color: #4f4a3f;"
+        ></p>
+        <p
+          id="bride-grandparents"
+          class="text-xs sm:text-sm max-w-md leading-relaxed mt-1"
           style="color: var(--gold);"
         ></p>
       </div>
@@ -359,22 +386,22 @@
       <!-- Event Details Card -->
       <section class="reveal-item delay-5 details-card w-full rounded-3xl p-6 sm:p-10 mb-10">
         <p
-          class="text-xs uppercase tracking-[0.26em] font-medium mb-5"
+          class="font-display text-xl sm:text-2xl tracking-wide mb-6"
           style="color: var(--gold);"
         >
-          Wedding Details
+          मंगल विवाह सोहळा
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-7">
           <!-- Date -->
           <div class="flex flex-col items-center">
-            <span class="text-xs uppercase tracking-[0.2em] mb-1" style="color: var(--gold);">Date</span>
-            <p id="event-date" class="text-xl sm:text-2xl font-medium" style="color: var(--sage);"></p>
+            <span class="text-xs sm:text-sm tracking-[0.12em] font-medium mb-1" style="color: var(--gold);">तारीख</span>
+            <p id="event-date" class="font-tiro text-xl sm:text-2xl font-medium" style="color: var(--sage-deep);"></p>
           </div>
           <!-- Muhurat -->
           <div class="flex flex-col items-center">
-            <span class="text-xs uppercase tracking-[0.2em] mb-1" style="color: var(--gold);">Muhurat</span>
-            <p id="event-muhurat" class="text-xl sm:text-2xl font-medium" style="color: var(--sage);"></p>
+            <span class="text-xs sm:text-sm tracking-[0.12em] font-medium mb-1" style="color: var(--gold);">शुभ मुहूर्त</span>
+            <p id="event-muhurat" class="font-tiro text-xl sm:text-2xl font-medium" style="color: var(--sage-deep);"></p>
           </div>
         </div>
 
@@ -382,11 +409,11 @@
 
         <!-- Venue -->
         <div class="mb-8">
-          <span class="text-xs uppercase tracking-[0.2em] block mb-2" style="color: var(--gold);">Venue</span>
-          <p id="event-venue" class="text-lg sm:text-xl leading-relaxed max-w-lg mx-auto" style="color: var(--ink);"></p>
+          <span class="text-xs sm:text-sm tracking-[0.12em] font-medium block mb-2" style="color: var(--gold);">ठिकाण</span>
+          <p id="event-venue" class="text-base sm:text-lg leading-relaxed max-w-lg mx-auto" style="color: var(--ink);"></p>
         </div>
 
-        <!-- Action Buttons -->
+        <!-- Action Buttons in Marathi -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8">
           <button
             id="add-calendar-btn"
@@ -397,7 +424,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
-            <span>Add to Calendar</span>
+            <span>कॅलेंडरमध्ये जोडा</span>
           </button>
 
           <a
@@ -412,23 +439,23 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span>Open in Maps</span>
+            <span>नकाशा पहा</span>
           </a>
         </div>
 
         <div class="ornament-line w-1/2 mx-auto my-5"></div>
 
-        <!-- Hosted By -->
-        <div class="text-sm sm:text-base" style="color: #5c574c;">
-          <p class="uppercase tracking-[0.18em] text-xs mb-1" style="color: var(--gold);">Hosted By</p>
-          <p id="host-name" class="font-medium text-base sm:text-lg" style="color: var(--sage);"></p>
+        <!-- Hosted By (निमंत्रक) -->
+        <div class="text-sm sm:text-base" style="color: #5a554a;">
+          <p class="text-xs sm:text-sm tracking-[0.14em] font-medium mb-1" style="color: var(--gold);">निमंत्रक</p>
+          <p id="host-name" class="font-display text-xl sm:text-2xl" style="color: var(--sage-deep);"></p>
           <p id="host-contact" class="mt-1 tracking-wide"></p>
         </div>
       </section>
 
       <!-- Subtle Footer -->
-      <p class="reveal-item delay-6 text-xs uppercase tracking-[0.22em]" style="color: var(--gold);">
-        With Love &amp; Warm Regards
+      <p class="reveal-item delay-6 font-tiro text-sm sm:text-base tracking-wide" style="color: var(--gold);">
+        आपल्या उपस्थितीची आणि शुभाशीर्वादाची सस्नेह प्रतीक्षा!
       </p>
     </div>
   </main>
@@ -437,8 +464,8 @@
   <button
     id="audio-toggle-btn"
     type="button"
-    aria-label="Toggle ambient music"
-    title="Play / Mute ambient music"
+    aria-label="संगीत चालू किंवा बंद करा"
+    title="संगीत चालू / बंद करा"
     class="sound-fab fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-30 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer"
   >
     <!-- Muted Icon (shown initially) -->
@@ -455,49 +482,53 @@
 
   <script>
     /* =====================================================================
-       EASY CONFIGURATION — Edit all names, wording, dates & links right here
+       CONFIG — सर्व माहिती, नावे, तारीख, ठिकाण आणि ऑडिओ लिंक येथे बदला
        ===================================================================== */
     const CONFIG = {
-      gateLabel: "THE WEDDING OF",
-      coupleShortTitle: "Manish & Shruti",
-      defaultGuestName: "Friend & Family",
+      gateLabel: "शुभ विवाह",
+      coupleShortTitle: "मनिष आणि श्रुती",
+      defaultGuestName: "आपण व आपले कुटुंबीय",
 
-      topScriptHeader:
-        "With hearts full of love and joy, we invite you to be a part of our beautiful beginning as we tie the knot and embark on a new journey together.",
+      topHeader: "॥ श्री गणेशाय नमः ॥",
       bodyParagraph:
-        "Two hearts, one promise, and a lifetime of togetherness! With the blessings of our elders and the love of our family, we joyfully invite you to celebrate the wedding of Manish & Shruti. Your presence and blessings will make our special moments even more memorable. We look forward to celebrating this beautiful occasion with you!",
+        "वडीलधाऱ्यांच्या शुभाशीर्वादाने आणि कुटुंबीयांच्या प्रेमाने, आमच्या घरातील या मंगल कार्यप्रसंगी आपणास सहकुटुंब सस्नेह निमंत्रित करताना आम्हास अत्यंत आनंद होत आहे. चि. मनिष आणि चि. सौ. का. श्रुती यांच्या शुभ विवाहाच्या आनंदमय सोहळ्यास आपली उपस्थिती आणि शुभाशीर्वाद हाच आमच्यासाठी मोठा आनंद असेल!",
 
       groom: {
-        name: "Manish",
-        parents: "Son of Smita & Madhav Padmakarrao Jade (Beed)",
+        name: "चि. मनिष",
+        parents: "सौ. स्मिता व श्री. माधव पदमाकरराव जाडे यांचे सुपुत्र",
+        grandparents: "श्री. पदमाकर जगन्नाथराव जाडे यांचे नातू (बीड)",
       },
       bride: {
-        name: "Shruti",
-        parents:
-          "Daughter of Vidya & Sunil Sudhakarrao Bhalerao (Chhatrapati Sambhajinagar)",
+        name: "चि. सौ. का. श्रुती",
+        parents: "सौ. विद्या व श्री. सुनिल सुधाकरराव भालेराव यांची कन्या",
+        grandparents: "श्री. सुधाकर त्र्यंबकराव भालेराव यांची नात (छ. संभाजीनगर)",
       },
 
       event: {
-        dateDisplay: "Friday, 29 January 2027",
-        muhuratDisplay: "12:15 PM (Abhijit Muhurat)",
+        dateDisplay: "शुक्रवार, २९ जानेवारी २०२७",
+        muhuratDisplay: "दुपारी १२:१५ वाजता (अभिजीत मुहूर्त)",
         venueDisplay:
-          "Kulswamini Mangal Karyalaya, Kirti Housing Society, Mathuranagar, N-6, CIDCO, Chhatrapati Sambhajinagar",
+          "कुलस्वामिनी मंगल कार्यालय, किर्ती हौसिंग सोसायटी, मथुरानगर, एन-६, सिडको, छत्रपती संभाजीनगर",
         mapsQuery:
-          "Kulswamini Mangal Karyalaya, Mathuranagar, N-6, CIDCO, Chhatrapati Sambhajinagar",
+          "Kulswamini Mangal Karyalaya, Kirti Housing Society, Mathuranagar, N-6, CIDCO, Chhatrapati Sambhajinagar",
         // Calendar (.ics) start & end in local time (IST)
-        icsTitle: "Wedding of Manish & Shruti",
+        icsTitle: "शुभ विवाह - मनिष आणि श्रुती",
         icsDescription:
-          "Join us in celebrating the wedding of Manish & Shruti (Abhijit Muhurat: 12:15 PM).",
+          "चि. मनिष आणि चि. सौ. का. श्रुती यांचा शुभ विवाह सोहळा (अभिजीत मुहूर्त: दुपारी १२:१५ वाजता).",
         icsStart: "20270129T121500",
         icsEnd: "20270129T153000",
       },
 
       host: {
-        family: "The Jade Family",
-        contact: "Contact: 9405345774 / 8421676749",
+        family: "जाडे परिवार",
+        contact: "संपर्क: 9405345774, 8421676749",
       },
 
-      // Replace with your own couple photo or ivory floral texture URL
+      // तुमची स्वतःची MP3/M4A ऑडिओ फाईल असल्यास तिची लिंक येथे टाका (उदा. "./wedding-theme.mp3")
+      // रिकामी ठेवल्यास Web Audio API मधील मंद, सुमधुर चाइम संगीत वाजेल.
+      audioUrl: "",
+
+      // स्वतःच्या फोटोची लिंक येथे टाकून पार्श्वभूमी बदलू शकता
       backgroundPhotoUrl:
         "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80",
     };
@@ -506,17 +537,20 @@
        POPULATE CONTENT FROM CONFIG
        ===================================================================== */
     function hydrateContent() {
-      document.title = `${CONFIG.gateLabel} ${CONFIG.coupleShortTitle}`;
+      document.title = `${CONFIG.gateLabel} | ${CONFIG.coupleShortTitle}`;
       document.getElementById("gate-label").textContent = CONFIG.gateLabel;
       document.getElementById("gate-names").textContent = CONFIG.coupleShortTitle;
 
-      document.getElementById("invite-top-script").textContent = CONFIG.topScriptHeader;
+      document.getElementById("invite-top-header").textContent = CONFIG.topHeader;
       document.getElementById("invite-body").textContent = CONFIG.bodyParagraph;
 
       document.getElementById("groom-name").textContent = CONFIG.groom.name;
       document.getElementById("groom-parents").textContent = CONFIG.groom.parents;
+      document.getElementById("groom-grandparents").textContent = CONFIG.groom.grandparents;
+
       document.getElementById("bride-name").textContent = CONFIG.bride.name;
       document.getElementById("bride-parents").textContent = CONFIG.bride.parents;
+      document.getElementById("bride-grandparents").textContent = CONFIG.bride.grandparents;
 
       document.getElementById("event-date").textContent = CONFIG.event.dateDisplay;
       document.getElementById("event-muhurat").textContent = CONFIG.event.muhuratDisplay;
@@ -532,16 +566,22 @@
 
       const bgLayer = document.getElementById("bg-photo-layer");
       bgLayer.style.backgroundImage = `url('${CONFIG.backgroundPhotoUrl}')`;
+
+      if (CONFIG.audioUrl && CONFIG.audioUrl.trim() !== "") {
+        const bgAudio = document.getElementById("bg-audio");
+        bgAudio.src = CONFIG.audioUrl.trim();
+      }
     }
 
     /* =====================================================================
-       WEB AUDIO API — Gentle Ambient Chime Loop (No external audio files)
+       AUDIO PLAYER (Custom MP3 fade-in + Gentle Web Audio API Fallback)
        ===================================================================== */
     let audioCtx = null;
     let isPlaying = false;
     let chimeTimer = null;
+    let fadeTimer = null;
 
-    // Soft pentatonic frequencies (warm ivory bell chord)
+    // Soft pentatonic frequencies for gentle ambient chime fallback
     const chimeNotes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
 
     function playSoftNote() {
@@ -587,6 +627,42 @@
     }
 
     function startAmbientMusic() {
+      const hasCustomAudio = Boolean(CONFIG.audioUrl && CONFIG.audioUrl.trim() !== "");
+      const bgAudio = document.getElementById("bg-audio");
+
+      if (hasCustomAudio) {
+        try {
+          bgAudio.volume = 0.02;
+          const playPromise = bgAudio.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                isPlaying = true;
+                updateAudioUI();
+                clearInterval(fadeTimer);
+                fadeTimer = setInterval(() => {
+                  if (bgAudio.volume < 0.72) {
+                    bgAudio.volume = Math.min(0.75, bgAudio.volume + 0.05);
+                  } else {
+                    clearInterval(fadeTimer);
+                  }
+                }, 150);
+              })
+              .catch(() => {
+                startFallbackChimes();
+              });
+          }
+          return;
+        } catch (err) {
+          startFallbackChimes();
+          return;
+        }
+      }
+
+      startFallbackChimes();
+    }
+
+    function startFallbackChimes() {
       try {
         if (!audioCtx) {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -611,6 +687,11 @@
     function stopAmbientMusic() {
       isPlaying = false;
       clearInterval(chimeTimer);
+      clearInterval(fadeTimer);
+      const bgAudio = document.getElementById("bg-audio");
+      if (!bgAudio.paused) {
+        bgAudio.pause();
+      }
       updateAudioUI();
     }
 
@@ -629,7 +710,7 @@
       const icsContent = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Wedding Invitation//EN",
+        "PRODID:-//Manish & Shruti Wedding//MR",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         "BEGIN:VEVENT",
@@ -647,7 +728,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "Manish-and-Shruti-Wedding.ics";
+      link.download = "Manish-Shruti-Shubh-Vivah.ics";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -665,7 +746,7 @@
       const guestName = rawName.length > 0 ? rawName : CONFIG.defaultGuestName;
 
       document.getElementById("invite-greeting").textContent =
-        `Dear ${guestName}, you are warmly invited to celebrate with us`;
+        `सस्नेह निमंत्रण, ${guestName}`;
 
       const entryScreen = document.getElementById("entry-screen");
       const mainScreen = document.getElementById("main-screen");
@@ -681,10 +762,9 @@
       mainScreen.classList.remove("screen-hidden");
       mainScreen.classList.add("screen-visible");
 
-      // Start gentle ambient chime on user gesture
+      // Start music smoothly on user gesture
       startAmbientMusic();
 
-      // Ensure scroll starts at top
       window.scrollTo({ top: 0, behavior: "instant" });
 
       setTimeout(() => {
@@ -729,7 +809,6 @@
           p.y += p.vy;
           p.phase += 0.015;
 
-          // Wrap around softly
           if (p.y < -10) {
             p.y = height + 10;
             p.x = Math.random() * width;
@@ -742,9 +821,9 @@
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(166, 143, 92, ${opacity.toFixed(3)})`;
+          ctx.fillStyle = `rgba(184, 151, 88, ${opacity.toFixed(3)})`;
           ctx.shadowBlur = 6;
-          ctx.shadowColor = "rgba(166, 143, 92, 0.35)";
+          ctx.shadowColor = "rgba(184, 151, 88, 0.35)";
           ctx.fill();
         }
 
