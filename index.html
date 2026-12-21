@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Manish &amp; Shruti</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes (calligraphy) & Cormorant Garamond (editorial serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* Theme Palette & Typography */
+    :root {
+      --cream: #f9f7f2;
+      --cream-card: rgba(252, 250, 245, 0.86);
+      --sage: #4a5d47;
+      --sage-btn: #536148;
+      --sage-btn-hover: #424f38;
+      --gold: #a68f5c;
+      --gold-soft: rgba(166, 143, 92, 0.42);
+      --gold-border: rgba(166, 143, 92, 0.35);
+      --ink: #383630;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-script {
+      font-family: "Great Vibes", cursive;
+    }
+
+    .font-serif-editorial {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    /* Gold Dust Canvas */
+    #gold-dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Smooth screen transitions */
+    .screen {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-16px) scale(0.99);
+    }
+
+    .screen-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Staggered reveal on main invitation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen-visible .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.12s; }
+    .delay-2 { transition-delay: 0.28s; }
+    .delay-3 { transition-delay: 0.44s; }
+    .delay-4 { transition-delay: 0.6s; }
+    .delay-5 { transition-delay: 0.76s; }
+    .delay-6 { transition-delay: 0.92s; }
+
+    /* Soft faded background texture overlay for main view */
+    .bg-photo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.16;
+      filter: saturate(0.65) contrast(0.92);
+      pointer-events: none;
+    }
+
+    /* Gentle radial vignette so text always stays crisp */
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(
+        circle at center,
+        rgba(249, 247, 242, 0.72) 0%,
+        rgba(249, 247, 242, 0.9) 70%,
+        rgba(249, 247, 242, 0.97) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Decorative subtle floral corner SVG color */
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(166, 143, 92, 0.55) 50%,
+        transparent 100%
+      );
+    }
+
+    /* Custom pill input styling */
+    .guest-input {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--gold-soft);
+      color: var(--sage);
+      transition: all 0.3s ease;
+    }
+
+    .guest-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(166, 143, 92, 0.12);
+      background: #ffffff;
+    }
+
+    .guest-input::placeholder {
+      color: rgba(74, 93, 71, 0.45);
+      font-style: italic;
+    }
+
+    /* Primary sage button */
+    .btn-sage {
+      background-color: var(--sage-btn);
+      color: #f9f7f2;
+      box-shadow: 0 8px 20px rgba(74, 93, 71, 0.22);
+      transition: all 0.3s ease;
+    }
+
+    .btn-sage:hover {
+      background-color: var(--sage-btn-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(74, 93, 71, 0.28);
+    }
+
+    .btn-sage:active {
+      transform: translateY(0);
+    }
+
+    /* Secondary outline gold button */
+    .btn-gold-outline {
+      background-color: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--gold-soft);
+      color: var(--sage);
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold-outline:hover {
+      background-color: #ffffff;
+      border-color: var(--gold);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(166, 143, 92, 0.14);
+    }
+
+    /* Details card */
+    .details-card {
+      background: var(--cream-card);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 18px 45px rgba(74, 93, 71, 0.07);
+    }
+
+    /* Floating sound button */
+    .sound-fab {
+      background-color: var(--sage-btn);
+      color: #f9f7f2;
+      box-shadow: 0 8px 24px rgba(56, 54, 48, 0.22);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .sound-fab:hover {
+      background-color: var(--sage-btn-hover);
+      transform: scale(1.06);
+    }
+
+    .sound-fab:active {
+      transform: scale(0.96);
+    }
+
+    /* Subtle pulse ring while audio is playing */
+    @keyframes softPulse {
+      0% { box-shadow: 0 0 0 0 rgba(83, 97, 72, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(83, 97, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(83, 97, 72, 0); }
+    }
+
+    .sound-playing {
+      animation: softPulse 2.4s infinite;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-[#4a5d47] selection:text-[#f9f7f2]">
+
+  <!-- Floating Gold Dust Particle Canvas -->
+  <canvas id="gold-dust-canvas"></canvas>
+
+  <!-- Soft Faded Background Photo Overlay (shown clearly on main view) -->
+  <div id="bg-photo-layer" class="bg-photo-layer hidden"></div>
+  <div id="bg-vignette" class="bg-vignette hidden"></div>
+
+  <!-- ========================================================= -->
+  <!-- 1. WELCOME / ENTRY GATE SCREEN                             -->
+  <!-- ========================================================= -->
+  <section
+    id="entry-screen"
+    class="screen screen-visible fixed inset-0 z-20 flex flex-col items-center justify-center px-6 py-10 text-center"
+    style="background-color: #f9f7f2;"
+  >
+    <div class="w-full max-w-lg mx-auto flex flex-col items-center">
+      <!-- Small uppercase tracking label -->
+      <p
+        id="gate-label"
+        class="text-xs sm:text-sm uppercase tracking-[0.28em] font-medium mb-4"
+        style="color: var(--gold);"
+      ></p>
+
+      <!-- Main script heading -->
+      <h1
+        id="gate-names"
+        class="font-script text-5xl sm:text-7xl leading-tight mb-10 sm:mb-12 px-2"
+        style="color: var(--sage);"
+      ></h1>
+
+      <!-- Prompt -->
+      <label
+        for="guest-name-input"
+        class="text-lg sm:text-xl italic mb-4 block"
+        style="color: var(--sage);"
+      >
+        Please enter your name
+      </label>
+
+      <!-- Pill-shaped input -->
+      <form id="entry-form" class="w-full flex flex-col items-center gap-6" novalidate>
+        <input
+          id="guest-name-input"
+          type="text"
+          maxlength="60"
+          autocomplete="off"
+          placeholder="Your name..."
+          class="guest-input w-full max-w-xs sm:max-w-sm rounded-full px-6 py-3.5 text-center text-lg sm:text-xl"
+        />
+
+        <!-- Pill-shaped dark sage Continue button -->
+        <button
+          id="continue-btn"
+          type="submit"
+          class="btn-sage rounded-full px-10 py-3 text-base sm:text-lg tracking-wide font-medium cursor-pointer"
+        >
+          Continue
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. MAIN INVITATION VIEW                                    -->
+  <!-- ========================================================= -->
+  <main
+    id="main-screen"
+    class="screen screen-hidden relative z-20 min-h-screen w-full flex flex-col items-center justify-center px-5 sm:px-8 py-14 sm:py-20"
+  >
+    <div class="w-full max-w-2xl mx-auto text-center flex flex-col items-center">
+
+      <!-- Top Script Header -->
+      <p
+        id="invite-top-script"
+        class="reveal-item delay-1 font-script text-2xl sm:text-4xl leading-snug mb-8 sm:mb-10 px-2"
+        style="color: var(--gold);"
+      ></p>
+
+      <!-- Personalized Greeting -->
+      <p
+        id="invite-greeting"
+        class="reveal-item delay-2 text-lg sm:text-xl italic font-medium mb-6"
+        style="color: var(--ink);"
+      ></p>
+
+      <!-- Body Paragraph -->
+      <p
+        id="invite-body"
+        class="reveal-item delay-3 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10 sm:mb-12"
+        style="color: #4a463d;"
+      ></p>
+
+      <!-- Couple Showcase Section -->
+      <div class="reveal-item delay-4 w-full flex flex-col items-center mb-12 sm:mb-14">
+        <!-- Groom -->
+        <h2
+          id="groom-name"
+          class="font-script text-6xl sm:text-7xl leading-none mb-2"
+          style="color: var(--sage);"
+        ></h2>
+        <p
+          id="groom-parents"
+          class="text-xs sm:text-sm uppercase tracking-[0.16em] max-w-md leading-relaxed"
+          style="color: var(--gold);"
+        ></p>
+
+        <!-- Divider "and" -->
+        <div class="flex items-center justify-center gap-4 w-48 my-5">
+          <div class="ornament-line flex-1"></div>
+          <span class="italic text-xl sm:text-2xl" style="color: var(--gold);">and</span>
+          <div class="ornament-line flex-1"></div>
+        </div>
+
+        <!-- Bride -->
+        <h2
+          id="bride-name"
+          class="font-script text-6xl sm:text-7xl leading-none mb-2"
+          style="color: var(--sage);"
+        ></h2>
+        <p
+          id="bride-parents"
+          class="text-xs sm:text-sm uppercase tracking-[0.16em] max-w-md leading-relaxed"
+          style="color: var(--gold);"
+        ></p>
+      </div>
+
+      <!-- Event Details Card -->
+      <section class="reveal-item delay-5 details-card w-full rounded-3xl p-6 sm:p-10 mb-10">
+        <p
+          class="text-xs uppercase tracking-[0.26em] font-medium mb-5"
+          style="color: var(--gold);"
+        >
+          Wedding Details
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-7">
+          <!-- Date -->
+          <div class="flex flex-col items-center">
+            <span class="text-xs uppercase tracking-[0.2em] mb-1" style="color: var(--gold);">Date</span>
+            <p id="event-date" class="text-xl sm:text-2xl font-medium" style="color: var(--sage);"></p>
+          </div>
+          <!-- Muhurat -->
+          <div class="flex flex-col items-center">
+            <span class="text-xs uppercase tracking-[0.2em] mb-1" style="color: var(--gold);">Muhurat</span>
+            <p id="event-muhurat" class="text-xl sm:text-2xl font-medium" style="color: var(--sage);"></p>
+          </div>
+        </div>
+
+        <div class="ornament-line w-3/4 mx-auto my-6"></div>
+
+        <!-- Venue -->
+        <div class="mb-8">
+          <span class="text-xs uppercase tracking-[0.2em] block mb-2" style="color: var(--gold);">Venue</span>
+          <p id="event-venue" class="text-lg sm:text-xl leading-relaxed max-w-lg mx-auto" style="color: var(--ink);"></p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8">
+          <button
+            id="add-calendar-btn"
+            type="button"
+            class="btn-sage w-full sm:w-auto rounded-full px-7 py-3 text-sm sm:text-base tracking-wide font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <!-- Calendar SVG Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Add to Calendar</span>
+          </button>
+
+          <a
+            id="open-maps-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gold-outline w-full sm:w-auto rounded-full px-7 py-3 text-sm sm:text-base tracking-wide font-medium inline-flex items-center justify-center gap-2"
+          >
+            <!-- Map Pin SVG Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Open in Maps</span>
+          </a>
+        </div>
+
+        <div class="ornament-line w-1/2 mx-auto my-5"></div>
+
+        <!-- Hosted By -->
+        <div class="text-sm sm:text-base" style="color: #5c574c;">
+          <p class="uppercase tracking-[0.18em] text-xs mb-1" style="color: var(--gold);">Hosted By</p>
+          <p id="host-name" class="font-medium text-base sm:text-lg" style="color: var(--sage);"></p>
+          <p id="host-contact" class="mt-1 tracking-wide"></p>
+        </div>
+      </section>
+
+      <!-- Subtle Footer -->
+      <p class="reveal-item delay-6 text-xs uppercase tracking-[0.22em]" style="color: var(--gold);">
+        With Love &amp; Warm Regards
+      </p>
+    </div>
+  </main>
+
+  <!-- Floating Bottom-Right Audio Mute / Unmute Toggle Button -->
+  <button
+    id="audio-toggle-btn"
+    type="button"
+    aria-label="Toggle ambient music"
+    title="Play / Mute ambient music"
+    class="sound-fab fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-30 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer"
+  >
+    <!-- Muted Icon (shown initially) -->
+    <svg id="icon-muted" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707A1 1 0 0112 5v14a1 1 0 01-1.707.707L5.586 15z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+    </svg>
+    <!-- Playing Icon -->
+    <svg id="icon-playing" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728" />
+    </svg>
+  </button>
+
+  <script>
+    /* =====================================================================
+       EASY CONFIGURATION — Edit all names, wording, dates & links right here
+       ===================================================================== */
+    const CONFIG = {
+      gateLabel: "THE WEDDING OF",
+      coupleShortTitle: "Manish & Shruti",
+      defaultGuestName: "Friend & Family",
+
+      topScriptHeader:
+        "With hearts full of love and joy, we invite you to be a part of our beautiful beginning as we tie the knot and embark on a new journey together.",
+      bodyParagraph:
+        "Two hearts, one promise, and a lifetime of togetherness! With the blessings of our elders and the love of our family, we joyfully invite you to celebrate the wedding of Manish & Shruti. Your presence and blessings will make our special moments even more memorable. We look forward to celebrating this beautiful occasion with you!",
+
+      groom: {
+        name: "Manish",
+        parents: "Son of Smita & Madhav Padmakarrao Jade (Beed)",
+      },
+      bride: {
+        name: "Shruti",
+        parents:
+          "Daughter of Vidya & Sunil Sudhakarrao Bhalerao (Chhatrapati Sambhajinagar)",
+      },
+
+      event: {
+        dateDisplay: "Friday, 29 January 2027",
+        muhuratDisplay: "12:15 PM (Abhijit Muhurat)",
+        venueDisplay:
+          "Kulswamini Mangal Karyalaya, Kirti Housing Society, Mathuranagar, N-6, CIDCO, Chhatrapati Sambhajinagar",
+        mapsQuery:
+          "Kulswamini Mangal Karyalaya, Mathuranagar, N-6, CIDCO, Chhatrapati Sambhajinagar",
+        // Calendar (.ics) start & end in local time (IST)
+        icsTitle: "Wedding of Manish & Shruti",
+        icsDescription:
+          "Join us in celebrating the wedding of Manish & Shruti (Abhijit Muhurat: 12:15 PM).",
+        icsStart: "20270129T121500",
+        icsEnd: "20270129T153000",
+      },
+
+      host: {
+        family: "The Jade Family",
+        contact: "Contact: 9405345774 / 8421676749",
+      },
+
+      // Replace with your own couple photo or ivory floral texture URL
+      backgroundPhotoUrl:
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80",
+    };
+
+    /* =====================================================================
+       POPULATE CONTENT FROM CONFIG
+       ===================================================================== */
+    function hydrateContent() {
+      document.title = `${CONFIG.gateLabel} ${CONFIG.coupleShortTitle}`;
+      document.getElementById("gate-label").textContent = CONFIG.gateLabel;
+      document.getElementById("gate-names").textContent = CONFIG.coupleShortTitle;
+
+      document.getElementById("invite-top-script").textContent = CONFIG.topScriptHeader;
+      document.getElementById("invite-body").textContent = CONFIG.bodyParagraph;
+
+      document.getElementById("groom-name").textContent = CONFIG.groom.name;
+      document.getElementById("groom-parents").textContent = CONFIG.groom.parents;
+      document.getElementById("bride-name").textContent = CONFIG.bride.name;
+      document.getElementById("bride-parents").textContent = CONFIG.bride.parents;
+
+      document.getElementById("event-date").textContent = CONFIG.event.dateDisplay;
+      document.getElementById("event-muhurat").textContent = CONFIG.event.muhuratDisplay;
+      document.getElementById("event-venue").textContent = CONFIG.event.venueDisplay;
+
+      document.getElementById("host-name").textContent = CONFIG.host.family;
+      document.getElementById("host-contact").textContent = CONFIG.host.contact;
+
+      const mapsUrl =
+        "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(CONFIG.event.mapsQuery);
+      document.getElementById("open-maps-link").setAttribute("href", mapsUrl);
+
+      const bgLayer = document.getElementById("bg-photo-layer");
+      bgLayer.style.backgroundImage = `url('${CONFIG.backgroundPhotoUrl}')`;
+    }
+
+    /* =====================================================================
+       WEB AUDIO API — Gentle Ambient Chime Loop (No external audio files)
+       ===================================================================== */
+    let audioCtx = null;
+    let isPlaying = false;
+    let chimeTimer = null;
+
+    // Soft pentatonic frequencies (warm ivory bell chord)
+    const chimeNotes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
+
+    function playSoftNote() {
+      if (!audioCtx || !isPlaying) return;
+      try {
+        const now = audioCtx.currentTime;
+        const freq = chimeNotes[Math.floor(Math.random() * chimeNotes.length)];
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 3.5);
+      } catch (err) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    function updateAudioUI() {
+      const btn = document.getElementById("audio-toggle-btn");
+      const iconMuted = document.getElementById("icon-muted");
+      const iconPlaying = document.getElementById("icon-playing");
+
+      if (isPlaying) {
+        iconMuted.classList.add("hidden");
+        iconPlaying.classList.remove("hidden");
+        btn.classList.add("sound-playing");
+      } else {
+        iconMuted.classList.remove("hidden");
+        iconPlaying.classList.add("hidden");
+        btn.classList.remove("sound-playing");
+      }
+    }
+
+    function startAmbientMusic() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        isPlaying = true;
+        updateAudioUI();
+        playSoftNote();
+        clearInterval(chimeTimer);
+        chimeTimer = setInterval(() => {
+          if (isPlaying) playSoftNote();
+        }, 1900);
+      } catch (err) {
+        isPlaying = false;
+        updateAudioUI();
+      }
+    }
+
+    function stopAmbientMusic() {
+      isPlaying = false;
+      clearInterval(chimeTimer);
+      updateAudioUI();
+    }
+
+    function toggleAmbientMusic() {
+      if (isPlaying) {
+        stopAmbientMusic();
+      } else {
+        startAmbientMusic();
+      }
+    }
+
+    /* =====================================================================
+       DOWNLOADABLE .ICS CALENDAR INVITE
+       ===================================================================== */
+    function downloadCalendarInvite() {
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Wedding Invitation//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        `SUMMARY:${CONFIG.event.icsTitle}`,
+        `DESCRIPTION:${CONFIG.event.icsDescription}`,
+        `LOCATION:${CONFIG.event.venueDisplay}`,
+        `DTSTART;TZID=Asia/Kolkata:${CONFIG.event.icsStart}`,
+        `DTEND;TZID=Asia/Kolkata:${CONFIG.event.icsEnd}`,
+        "STATUS:CONFIRMED",
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Manish-and-Shruti-Wedding.ics";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =====================================================================
+       ENTRY GATE -> MAIN INVITATION TRANSITION
+       ===================================================================== */
+    function enterInvitation(event) {
+      if (event) event.preventDefault();
+
+      const input = document.getElementById("guest-name-input");
+      const rawName = (input.value || "").trim();
+      const guestName = rawName.length > 0 ? rawName : CONFIG.defaultGuestName;
+
+      document.getElementById("invite-greeting").textContent =
+        `Dear ${guestName}, you are warmly invited to celebrate with us`;
+
+      const entryScreen = document.getElementById("entry-screen");
+      const mainScreen = document.getElementById("main-screen");
+      const bgLayer = document.getElementById("bg-photo-layer");
+      const bgVignette = document.getElementById("bg-vignette");
+
+      bgLayer.classList.remove("hidden");
+      bgVignette.classList.remove("hidden");
+
+      entryScreen.classList.remove("screen-visible");
+      entryScreen.classList.add("screen-hidden");
+
+      mainScreen.classList.remove("screen-hidden");
+      mainScreen.classList.add("screen-visible");
+
+      // Start gentle ambient chime on user gesture
+      startAmbientMusic();
+
+      // Ensure scroll starts at top
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      setTimeout(() => {
+        entryScreen.style.display = "none";
+      }, 950);
+    }
+
+    /* =====================================================================
+       SUBTLE FLOATING GOLD DUST PARTICLES
+       ===================================================================== */
+    function initGoldDust() {
+      const canvas = document.getElementById("gold-dust-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticles() {
+        const count = Math.min(34, Math.max(16, Math.floor((width * height) / 42000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.2 + 0.9,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: -(Math.random() * 0.22 + 0.06),
+          alpha: Math.random() * 0.45 + 0.18,
+          phase: Math.random() * Math.PI * 2,
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += 0.015;
+
+          // Wrap around softly
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const twinkle = (Math.sin(p.phase) + 1) * 0.5;
+          const opacity = p.alpha * (0.45 + twinkle * 0.55);
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(166, 143, 92, ${opacity.toFixed(3)})`;
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = "rgba(166, 143, 92, 0.35)";
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      createParticles();
+      animate();
+
+      window.addEventListener("resize", () => {
+        resize();
+        createParticles();
+      });
+    }
+
+    /* =====================================================================
+       INITIALIZE ON LOAD
+       ===================================================================== */
+    window.addEventListener("load", () => {
+      hydrateContent();
+      initGoldDust();
+
+      document.getElementById("entry-form").addEventListener("submit", enterInvitation);
+      document
+        .getElementById("audio-toggle-btn")
+        .addEventListener("click", toggleAmbientMusic);
+      document
+        .getElementById("add-calendar-btn")
+        .addEventListener("click", downloadCalendarInvite);
+    });
+  </script>
+</body>
+</html>
